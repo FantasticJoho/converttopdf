@@ -1,0 +1,91 @@
+@testpdf_HostAddress = http://localhost:5243
+
+### Facture simple (peu de lignes = 1 page)
+POST {{testpdf_HostAddress}}/generatepdf
+Content-Type: application/json
+
+{
+  "numero": "FAC-2026-001",
+  "client": "Acme Corp",
+  "date": "2026-02-17",
+  "rayons": [
+    {
+      "nom": "Fruits & Légumes",
+      "lignes": [
+        { "description": "Pommes Bio 1kg", "quantite": 3, "prixUnitaire": 4.50 },
+        { "description": "Carottes 500g", "quantite": 2, "prixUnitaire": 2.30 }
+      ]
+    },
+    {
+      "nom": "Épicerie",
+      "lignes": [
+        { "description": "Pâtes complètes 500g", "quantite": 5, "prixUnitaire": 1.80 },
+        { "description": "Huile d'olive 1L", "quantite": 1, "prixUnitaire": 8.90 }
+      ]
+    }
+  ]
+}
+
+### Facture volumineuse (beaucoup de lignes = multi-pages)
+POST {{testpdf_HostAddress}}/generatepdf
+Content-Type: application/json
+
+{
+  "numero": "FAC-2026-002",
+  "client": "SuperMarché Central",
+  "date": "2026-02-17",
+  "rayons": [
+    {
+      "nom": "Boulangerie",
+      "lignes": [
+        { "description": "Baguette tradition", "quantite": 10, "prixUnitaire": 1.20 },
+        { "description": "Pain de campagne", "quantite": 5, "prixUnitaire": 3.50 },
+        { "description": "Croissants (lot de 6)", "quantite": 3, "prixUnitaire": 4.80 },
+        { "description": "Pain aux céréales", "quantite": 4, "prixUnitaire": 2.90 }
+      ]
+    },
+    {
+      "nom": "Crèmerie",
+      "lignes": [
+        { "description": "Lait demi-écrémé 1L", "quantite": 12, "prixUnitaire": 1.10 },
+        { "description": "Beurre doux 250g", "quantite": 6, "prixUnitaire": 2.50 },
+        { "description": "Yaourts nature (x8)", "quantite": 4, "prixUnitaire": 3.20 },
+        { "description": "Fromage comté 200g", "quantite": 3, "prixUnitaire": 5.60 }
+      ]
+    },
+    {
+      "nom": "Fruits & Légumes",
+      "lignes": [
+        { "description": "Pommes Golden 1kg", "quantite": 8, "prixUnitaire": 3.20 },
+        { "description": "Tomates grappe 500g", "quantite": 6, "prixUnitaire": 2.80 },
+        { "description": "Courgettes Bio 1kg", "quantite": 4, "prixUnitaire": 4.10 },
+        { "description": "Salade batavia", "quantite": 5, "prixUnitaire": 1.50 },
+        { "description": "Oranges à jus 2kg", "quantite": 3, "prixUnitaire": 5.90 }
+      ]
+    },
+    {
+      "nom": "Épicerie",
+      "lignes": [
+        { "description": "Riz basmati 1kg", "quantite": 10, "prixUnitaire": 2.40 },
+        { "description": "Huile d'olive vierge 1L", "quantite": 4, "prixUnitaire": 8.90 },
+        { "description": "Sauce tomate 500ml", "quantite": 8, "prixUnitaire": 1.60 },
+        { "description": "Pâtes penne 500g", "quantite": 12, "prixUnitaire": 1.30 },
+        { "description": "Conserves haricots verts", "quantite": 6, "prixUnitaire": 2.10 },
+        { "description": "Café moulu 250g", "quantite": 3, "prixUnitaire": 6.50 }
+      ]
+    }
+  ]
+}
+
+### Validation : requête invalide (champs manquants)
+POST {{testpdf_HostAddress}}/generatepdf
+Content-Type: application/json
+
+{
+  "numero": "",
+  "client": "",
+  "date": "",
+  "rayons": []
+}
+
+###

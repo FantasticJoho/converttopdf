@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: white; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 12px; fill: rgba(255,255,255,0.8); }
+      .label { font-family: Arial, sans-serif; font-size: 12px; fill: #666; }
+      .value { font-family: Arial, sans-serif; font-size: 12px; fill: #333; }
+      .section-title { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #1565C0; }
+      .col-header { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #333; }
+      .cell { font-family: Arial, sans-serif; font-size: 11px; fill: #333; }
+      .subtotal { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #1565C0; }
+      .total-label { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #333; }
+      .footer { font-family: Arial, sans-serif; font-size: 9px; fill: #999; }
+      .page-num { font-family: Arial, sans-serif; font-size: 10px; fill: #999; }
+    </style>
+  </defs>
+
+  <!-- Fond -->
+  <rect width="595" height="842" fill="white"/>
+
+  <!-- Bandeau header -->
+  <rect x="0" y="0" width="595" height="60" fill="#1565C0"/>
+  <text x="50" y="40" class="title" font-size="20">FACTURE</text>
+  <text x="450" y="25" class="subtitle">N° {{NUMERO}}</text>
+  <text x="450" y="45" class="subtitle">{{DATE}}</text>
+
+  <!-- Zone de contenu dynamique -->
+  <g transform="translate(0, {{CONTENT_Y_OFFSET}})">
+    {{CONTENT}}
+  </g>
+
+  <!-- Footer -->
+  <line x1="50" y1="810" x2="545" y2="810" stroke="#eee" stroke-width="1"/>
+  <text x="297" y="828" class="footer" text-anchor="middle">{{ENTREPRISE}} - SIRET: 123 456 789 00012</text>
+  <text x="545" y="828" class="page-num" text-anchor="end">Page {{PAGE}} / {{TOTAL_PAGES}}</text>
+</svg>

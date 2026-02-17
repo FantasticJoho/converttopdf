@@ -1,0 +1,30 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testpdf", "src\testpdf\testpdf.csproj", "{B235C311-B728-2AEB-A118-20B1D0143C17}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testpdf.Tests", "tests\testpdf.Tests\testpdf.Tests.csproj", "{9725B4E0-9685-49B8-9C93-D7EC81A1CB4F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B235C311-B728-2AEB-A118-20B1D0143C17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B235C311-B728-2AEB-A118-20B1D0143C17}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B235C311-B728-2AEB-A118-20B1D0143C17}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B235C311-B728-2AEB-A118-20B1D0143C17}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9725B4E0-9685-49B8-9C93-D7EC81A1CB4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9725B4E0-9685-49B8-9C93-D7EC81A1CB4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9725B4E0-9685-49B8-9C93-D7EC81A1CB4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9725B4E0-9685-49B8-9C93-D7EC81A1CB4F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6E868EAE-701E-453E-9B69-78DF77090CD2}
+	EndGlobalSection
+EndGlobal
